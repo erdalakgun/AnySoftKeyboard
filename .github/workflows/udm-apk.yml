@@ -1,0 +1,39 @@
+name: UDM APK Build
+
+on:
+  push:
+    branches:
+      - udm-turkish-custom
+    paths:
+      - 'ime/**'
+      - 'addons/languages/ossturkish/**'
+      - '.github/workflows/udm-apk.yml'
+      - 'gradle/**'
+      - 'buildSrc/**'
+      - 'config/**'
+      - 'gradlew'
+      - 'settings.gradle*'
+      - 'build.gradle*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.3
+      - name: Set up Android and Gradle
+        uses: ./.github/actions/setup-android-gradle
+      - name: Build debug APK
+        run: ./gradlew --stacktrace :ime:app:assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: UDM-AnySoftKeyboard-debug
+          path: ime/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
