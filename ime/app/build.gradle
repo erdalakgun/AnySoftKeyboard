@@ -15,6 +15,10 @@ apply plugin: 'androidx.navigation.safeargs'
 
 android {
     defaultConfig {
+        // Keep this app installable as an update over the user's installed 1.14.355 build.
+        versionCode 10127
+        versionName "1.14.356"
+
         //adding additional fields to the BuildConfig class.
         String support_email_address = System.getenv("ANYSOFTKEYBOARD_CRASH_REPORT_EMAIL")
         println 'crash report email is: ' + support_email_address
