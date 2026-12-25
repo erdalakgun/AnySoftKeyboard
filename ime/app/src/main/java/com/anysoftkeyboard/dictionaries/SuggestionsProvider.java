@@ -363,7 +363,7 @@ public class SuggestionsProvider {
       }
       // if mQuickFixesEnabled and mQuickFixesSecondDisabled are true
       // it  activates autotext only to the current keyboard layout language
-      // UDM Turkish keeps its built-in text shortcuts available even when generic Quick Fixes are off.
+      // UDM Turkish keeps built-in shortcuts even if Quick Fixes are off.
       if ((mQuickFixesEnabled || "tr".equals(dictionaryBuilder.getLanguage()))
           && (i == 0 || !mQuickFixesSecondDisabled)) {
         final AutoText autoText = dictionaryBuilder.createAutoText();
