@@ -24,11 +24,9 @@
     <word src="riht">right</word>
 
     <!-- UDM Turkish text shortcuts -->
-    <word src="SLM">Selamün aleyküm</word>
-    <word src="slm">Selamün aleyküm</word>
+    <word src="SLM">Selâmun Aleyküm</word>
+    <word src="slm">Selâmun Aleyküm</word>
     <word src="ASLM">Aleyküm selam</word>
     <word src="aslm">Aleyküm selam</word>
-    <word src="slm">Selâmun Aleyküm</word>
-    <word src="SLM">Selâmun Aleyküm</word>
     <word src="552">5523951905</word>
 </words>
