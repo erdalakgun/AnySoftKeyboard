@@ -22,4 +22,10 @@
     <!-- rght will be converted to right -->
     <word src="rght">right</word>
     <word src="riht">right</word>
+
+    <!-- UDM Turkish text shortcuts -->
+    <word src="SLM">Selamün aleyküm</word>
+    <word src="slm">Selamün aleyküm</word>
+    <word src="ASLM">Aleyküm selam</word>
+    <word src="aslm">Aleyküm selam</word>
 </words>
