@@ -27,14 +27,14 @@
         <Key ask:isFunctional="true" android:keyWidth="15%p" android:codes="@integer/key_code_keyboard_mode_change" android:keyEdgeFlags="left" />
         <Key ask:isFunctional="true" android:codes="64" android:keyLabel="@" />
         <Key android:keyWidth="45%p" android:codes="@integer/key_code_space" android:isRepeatable="true" />
-        <Key ask:isFunctional="true" android:codes="46" android:keyLabel="." android:popupCharacters="?!:;,-_()[]{}" />
+        <Key ask:isFunctional="true" android:codes="46" android:keyLabel="." android:popupCharacters=";:?!,-_()[]{}" />
         <Key ask:isFunctional="true" android:keyWidth="15%p" android:codes="@integer/key_code_enter" android:keyEdgeFlags="right" />
     </Row>
     <Row android:keyboardMode="@integer/keyboard_mode_email" android:rowEdgeFlags="bottom" android:keyWidth="10%p">
         <Key ask:isFunctional="true" android:keyWidth="15%p" android:codes="@integer/key_code_keyboard_mode_change" android:keyEdgeFlags="left" />
         <Key ask:isFunctional="true" android:codes="64" android:keyLabel="@" />
         <Key android:keyWidth="45%p" android:codes="@integer/key_code_space" android:isRepeatable="true" />
-        <Key ask:isFunctional="true" android:codes="46" android:keyLabel="." android:popupCharacters="?!:;,-_()[]{}" />
+        <Key ask:isFunctional="true" android:codes="46" android:keyLabel="." android:popupCharacters=";:?!,-_()[]{}" />
         <Key ask:isFunctional="true" android:keyWidth="15%p" android:codes="@integer/key_code_enter" android:keyEdgeFlags="right" />
     </Row>
     <Row android:keyboardMode="@integer/keyboard_mode_password" android:rowEdgeFlags="bottom" android:keyWidth="10%p">
