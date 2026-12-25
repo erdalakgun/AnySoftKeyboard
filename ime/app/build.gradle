@@ -15,6 +15,10 @@ apply plugin: 'androidx.navigation.safeargs'
 
 android {
     defaultConfig {
+        // Keep this app installable as an update over the user's installed 1.14.355 build.
+        versionCode 10128
+        versionName "1.14.357"
+
         //adding additional fields to the BuildConfig class.
         String support_email_address = System.getenv("ANYSOFTKEYBOARD_CRASH_REPORT_EMAIL")
         println 'crash report email is: ' + support_email_address
@@ -22,8 +26,21 @@ android {
         buildConfigField "String", "CRASH_REPORT_EMAIL_ADDRESS", '"' + support_email_address + '"'
     }
 
+    signingConfigs {
+        release {
+            def keystorePath = System.getenv("UDM_KEYSTORE_PATH")
+            if (keystorePath != null && !keystorePath.isEmpty()) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("UDM_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("UDM_KEY_ALIAS")
+                keyPassword System.getenv("UDM_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             shrinkResources true
             minifyEnabled true
             proguardFiles 'proguard-android-optimize.txt', 'proguard-rules.txt', 'proguard-anysoftkeyboard.txt', 'proguard-dont-obs.txt'

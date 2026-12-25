@@ -1,0 +1,55 @@
+name: UDM APK Build
+
+on:
+  push:
+    branches:
+      - udm-turkish-custom
+    paths:
+      - 'ime/**'
+      - 'addons/languages/ossturkish/**'
+      - '.github/workflows/udm-apk.yml'
+      - 'gradle/**'
+      - 'buildSrc/**'
+      - 'config/**'
+      - 'gradlew'
+      - 'settings.gradle*'
+      - 'build.gradle*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.3
+      - name: Set up Android and Gradle
+        uses: ./.github/actions/setup-android-gradle
+      - name: Prepare release signing
+        env:
+          UDM_KEYSTORE_BASE64: ${{ secrets.UDM_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$UDM_KEYSTORE_BASE64" || { echo "Missing UDM_KEYSTORE_BASE64 secret"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/udm-signing"
+          echo "$UDM_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/udm-signing/udm-release.jks"
+          echo "UDM_KEYSTORE_PATH=$RUNNER_TEMP/udm-signing/udm-release.jks" >> "$GITHUB_ENV"
+      - name: Build signed release APK
+        env:
+          UDM_KEYSTORE_PASSWORD: ${{ secrets.UDM_KEYSTORE_PASSWORD }}
+          UDM_KEY_ALIAS: ${{ secrets.UDM_KEY_ALIAS }}
+          UDM_KEY_PASSWORD: ${{ secrets.UDM_KEY_PASSWORD }}
+        run: |
+          test -n "$UDM_KEYSTORE_PASSWORD" || { echo "Missing UDM_KEYSTORE_PASSWORD secret"; exit 1; }
+          test -n "$UDM_KEY_ALIAS" || { echo "Missing UDM_KEY_ALIAS secret"; exit 1; }
+          test -n "$UDM_KEY_PASSWORD" || { echo "Missing UDM_KEY_PASSWORD secret"; exit 1; }
+          ./gradlew --stacktrace :ime:app:assembleRelease
+      - name: Upload APK
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: UDM-AnySoftKeyboard-release
+          path: ime/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 14

@@ -562,6 +562,7 @@
     <string name="extension_kbd_top_terminal">Terminal</string>
     <string name="extension_kbd_top_text_editing">Quick text editing</string>
 
+    <string name="extension_kbd_bottom_udm">UDM - Sade alt satır</string>
     <string name="extension_kbd_bottom_regular_with_voice">Regular</string>
     <string name="extension_kbd_bottom_regular">Classic (no mic)</string>
     <string name="extension_kbd_bottom_iphone">iPhone styled (no mic)</string>
