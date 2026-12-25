@@ -96,7 +96,7 @@
 
     <!-- bottom rows -->
     <ExtensionKeyboard
-            id="a7f2c1d0-udm0-4d20-9b11-202612250001"
+            id="a7f2c1d0-0d00-4d20-9b11-202612250001"
             nameResId="@string/extension_kbd_bottom_udm"
             extensionKeyboardResId="@xml/ext_kbd_bottom_row_udm"
             extensionKeyboardType="@integer/extension_keyboard_type_bottom_row"
